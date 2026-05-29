@@ -2867,7 +2867,8 @@ impl Session {
         if let Some(live_thread) = self.live_thread()
             && let Err(e) = live_thread.append_items(items).await
         {
-            error!("failed to record rollout items: {e:#}");
+            warn!("rollout persistence skipped: {e}");
+            debug!("rollout persistence details: {e:#}");
         }
     }
 
